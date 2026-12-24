@@ -15,6 +15,8 @@ const SLIDE_PRESETS = [
   { target: "scale", title: "Scale", price: "900 $" },
 ];
 
+const SLIDE_CAPTIONS = ["зайка", "солнце", "бести"];
+
 const actionButtons = document.querySelectorAll(".card .action-btn");
 const resetButtons = document.querySelectorAll(".reset-btn");
 const selectedPlanEl = document.getElementById("selected-plan");
@@ -61,6 +63,33 @@ const prevSlideBtn = document.getElementById("prev-slide-btn");
 const nextSlideBtn = document.getElementById("next-slide-btn");
 let activeSlide = 1;
 let autoplayTimer = null;
+let captionEl = null;
+
+function ensureCaptionElement() {
+  if (captionEl && captionEl.isConnected) return captionEl;
+  captionEl =
+    document.getElementById("carousel-caption") ||
+    carouselEl?.querySelector(".carousel-caption") ||
+    null;
+
+  if (!captionEl && carouselEl) {
+    captionEl = document.createElement("div");
+    captionEl.id = "carousel-caption";
+    captionEl.className = "carousel-caption";
+    captionEl.style.cssText =
+      "margin-top:12px;text-align:center;font-size:1rem;color:#e2e8f0;";
+    carouselEl.insertAdjacentElement("afterend", captionEl);
+  }
+  return captionEl;
+}
+
+function getSlideCaption(index) {
+  const custom = SLIDE_CAPTIONS[index];
+  if (custom) return custom;
+  const slide = slides[index];
+  const img = slide?.querySelector("img");
+  return slide?.dataset.caption || img?.alt || `Слайд ${index + 1}`;
+}
 
 function applyImageFallbacks() {
   const candidates = [
@@ -111,6 +140,11 @@ function renderCarousel() {
     }
   });
 
+  const targetCaption = ensureCaptionElement();
+  if (targetCaption) {
+    targetCaption.textContent = getSlideCaption(activeSlide);
+  }
+
   if (dotsContainer) {
     dotsContainer.querySelectorAll(".carousel-dot").forEach((dot, idx) => {
       dot.classList.toggle("is-active", idx === activeSlide);
@@ -154,9 +188,10 @@ function openLightbox(index) {
   }
 
   stopAutoplay();
+  const caption = getSlideCaption(index);
   lightboxImg.src = img.currentSrc || img.src;
-  lightboxImg.alt = img.alt || `Слайд ${index + 1}`;
-  lightboxTitle.textContent = img.alt || `Приклад реалізації #${index + 1}`;
+  lightboxImg.alt = caption || img.alt || `Слайд ${index + 1}`;
+  lightboxTitle.textContent = caption || img.alt || `Приклад реалізації #${index + 1}`;
   lightbox.dataset.slideIndex = String(index);
   lightbox.hidden = false;
   lightbox.classList.remove("is-open");
@@ -192,7 +227,7 @@ function initCarousel() {
       dot.type = "button";
       dot.className = "carousel-dot";
       dot.setAttribute("role", "tab");
-      dot.setAttribute("aria-label", `Слайд ${idx + 1}`);
+      dot.setAttribute("aria-label", `Слайд ${idx + 1} — ${getSlideCaption(idx)}`);
       dot.addEventListener("click", () => {
         goToSlide(idx);
         startAutoplay();
