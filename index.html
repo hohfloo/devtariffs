@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DevTariffs — Розробка лендінгів та сайтів</title>
+    <meta name="description" content="Чиста верстка, інтерактивні тарифи, модалка оформлення та швидкий запуск." />
+    <meta property="og:title" content="DevTariffs — Розробка лендінгів та сайтів" />
+    <meta property="og:description" content="Тарифи Start, Під ключ та Scale з калькулятором опцій і миттєвою заявкою." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="./slide-2.webp" />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="container header-inner">
+        <a href="#top" class="logo">DevTariffs</a>
+        <nav class="nav" aria-label="Навігація">
+          <a href="#showcase">Прев'ю</a>
+          <a href="#tariffs">Тарифи</a>
+          <a href="#process">Процес</a>
+          <a href="#faq">FAQ</a>
+          <a href="#order">Заявка</a>
+        </nav>
+        <button type="button" id="open-modal-btn" class="btn btn-secondary">
+          Оформити
+        </button>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="container">
+          <p class="eyebrow">Frontend &amp; Landing Pages</p>
+          <h1>Тарифи на розробку сайтів, що продають</h1>
+          <p class="lead">
+            Чиста верстка, плавні анімації, адаптив і швидкий запуск без зайвої бюрократії.
+          </p>
+        </div>
+      </section>
+
+      <section id="showcase" class="section showcase-section">
+        <div class="container">
+          <div class="showcase-head">
+            <div>
+              <h2>Приклади реалізацій</h2>
+              <p class="muted">Автоперемикання кожні 3 секунди — наводь курсор, щоб поставити на паузу.</p>
+            </div>
+            <div class="showcase-controls">
+              <button type="button" id="prev-slide-btn" class="btn btn-secondary btn-sm" aria-label="Попередній слайд">
+                ←
+              </button>
+              <button type="button" id="next-slide-btn" class="btn btn-secondary btn-sm" aria-label="Наступний слайд">
+                →
+              </button>
+            </div>
+          </div>
+
+          <div class="carousel" id="hero-carousel" aria-roledescription="carousel" tabindex="0">
+            <div class="carousel-track" id="carousel-track">
+              <figure class="carousel-slide" data-index="0">
+                <img src="./slide-1.webp" alt="Макет лендінгу Start" />
+              </figure>
+
+              <figure class="carousel-slide" data-index="1">
+                <img src="./slide-2.webp" alt="Макет тарифної сітки Під ключ" />
+              </figure>
+
+              <figure class="carousel-slide" data-index="2">
+                <img src="./slide-3.jpg" alt="Макет масштабування Scale" />
+              </figure>
+            </div>
+
+            <div class="carousel-dots" id="carousel-dots" role="tablist" aria-label="Вибір слайда"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="tariffs" class="section">
+        <div class="container">
+          <h2>Тарифні плани</h2>
+          <div class="pricing-grid">
+            <article class="card">
+              <h3>Start</h3>
+              <p class="price">250 $</p>
+              <p class="desc">Односторінковий лендінг за готовим макетом та базова форма.</p>
+              <ul class="card-features">
+                <li>Адаптив під ПК і мобільні</li>
+                <li>Базова форма заявки</li>
+                <li>Передача вихідного коду</li>
+              </ul>
+              <div class="card-actions">
+                <button
+                  type="button"
+                  class="btn action-btn"
+                  data-target="start"
+                  data-title="Start"
+                  data-price="250 $"
+                >
+                  Обрати
+                </button>
+                <button type="button" class="btn btn-ghost reset-btn" data-target="start">
+                  Скинути
+                </button>
+              </div>
+            </article>
+
+            <article class="card is-popular">
+              <span class="badge">Популярний</span>
+              <h3>Під ключ</h3>
+              <p class="price">500 $</p>
+              <p class="desc">Повний цикл: адаптив, інтерактив, модалка замовлення та деплой.</p>
+              <ul class="card-features">
+                <li>Кастомні анімації та карусель</li>
+                <li>Модалка з опціями і підрахунком</li>
+                <li>Публікація на GitHub Pages</li>
+              </ul>
+              <div class="card-actions">
+                <button
+                  type="button"
+                  class="btn action-btn"
+                  data-target="turnkey"
+                  data-title="Під ключ"
+                  data-price="500 $"
+                >
+                  Обрати
+                </button>
+                <button type="button" class="btn btn-ghost reset-btn" data-target="turnkey">
+                  Скинути
+                </button>
+              </div>
+            </article>
+
+            <article class="card">
+              <h3>Scale</h3>
+              <p class="price">900 $</p>
+              <p class="desc">Складніші сценарії, кастомні модулі, інтеграції та пріоритет.</p>
+              <ul class="card-features">
+                <li>Розширені сценарії та інтеграції</li>
+                <li>Пріоритетні правки та супровід</li>
+                <li>Підготовка до масштабування</li>
+              </ul>
+              <div class="card-actions">
+                <button
+                  type="button"
+                  class="btn action-btn"
+                  data-target="scale"
+                  data-title="Scale"
+                  data-price="900 $"
+                >
+                  Обрати
+                </button>
+                <button type="button" class="btn btn-ghost reset-btn" data-target="scale">
+                  Скинути
+                </button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="process" class="section">
+        <div class="container">
+          <div class="process-box">
+            <h2>Як працюємо</h2>
+            <ol class="steps">
+              <li>Обираєш тариф і уточнюєш задачі у вікні оформлення.</li>
+              <li>Збираємо верстку, інтерактив і перевіряємо адаптивність.</li>
+              <li>Передаємо код, налаштовуємо публікацію та супроводжуємо запуск.</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <section id="faq" class="section">
+        <div class="container">
+          <div class="faq-box">
+            <h2>Часті запитання</h2>
+            <div class="faq-list">
+              <div class="faq-item">
+                <button type="button" class="faq-question" aria-expanded="false">
+                  <span>Скільки часу займає розробка?</span>
+                  <span class="faq-icon" aria-hidden="true">+</span>
+                </button>
+                <div class="faq-answer">
+                  <div>
+                    <p>Зазвичай від 2 до 7 днів залежно від обсягу секцій, анімацій та інтерактиву.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <button type="button" class="faq-question" aria-expanded="false">
+                  <span>Чи можна додати опції після вибору тарифу?</span>
+                  <span class="faq-icon" aria-hidden="true">+</span>
+                </button>
+                <div class="faq-answer">
+                  <div>
+                    <p>Так, у модалці оформлення у вкладці «Деталі та ТЗ» можна відмітити аддони — підсумкова сума перерахується одразу.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <button type="button" class="faq-question" aria-expanded="false">
+                  <span>Як відбувається оплата та передача проєкту?</span>
+                  <span class="faq-icon" aria-hidden="true">+</span>
+                </button>
+                <div class="faq-answer">
+                  <div>
+                    <p>Доступні варіанти 50/50 етапами, 100% передоплата або USDT/крипто. Після завершення передаю вихідний код і допомагаю з деплоєм.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="order" class="section">
+        <div class="container">
+          <div class="order-box">
+            <h2>Швидка заявка</h2>
+            <p class="selected-line">Обрано: <strong id="selected-plan">нічого не обрано</strong></p>
+
+            <form id="order-form" class="form-row">
+              <input
+                type="text"
+                id="client-name"
+                placeholder="Ім'я або @username у Telegram"
+                required
+              />
+              <button type="submit" class="btn">Сформувати</button>
+              <button type="button" id="copy-btn" class="btn btn-secondary" disabled>
+                Копіювати
+              </button>
+              <a
+                id="tg-direct-link"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-tg is-disabled"
+                aria-disabled="true"
+              >
+                У Telegram
+              </a>
+            </form>
+
+            <p id="form-result" class="result-text" aria-live="polite"></p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <span>DevTariffs · Статичний лендінг</span>
+        <a href="https://t.me/hohfloo" target="_blank" rel="noopener noreferrer">@hohfloo</a>
+      </div>
+    </footer>
+
+    <div id="checkout-modal" class="modal" hidden>
+      <div class="modal-backdrop" data-close-modal></div>
+      <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-head">
+          <h3 id="modal-title">Тариф не обрано</h3>
+          <button type="button" id="modal-close-btn" class="modal-close" aria-label="Закрити">
+            ×
+          </button>
+        </div>
+
+        <div class="tabs" role="tablist">
+          <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-tab="quick">
+            Швидка заявка
+          </button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="details">
+            Деталі та ТЗ
+          </button>
+        </div>
+
+        <form id="modal-order-form">
+          <div class="tab-panel is-active" data-panel="quick">
+            <label class="field">
+              <span>Контакт (ім'я або @username)</span>
+              <input type="text" id="modal-contact" placeholder="@hohfloo" />
+            </label>
+            <label class="field">
+              <span>Формат оплати</span>
+              <select id="modal-payment">
+                <option value="50/50 етапами">50/50 етапами</option>
+                <option value="100% передоплата">100% передоплата</option>
+                <option value="USDT / крипто">USDT / крипто</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="tab-panel" data-panel="details">
+            <label class="field">
+              <span>Посилання на макет або референс</span>
+              <input type="url" id="modal-link" placeholder="https://figma.com/..." />
+            </label>
+            <label class="field">
+              <span>Коротке ТЗ та побажання</span>
+              <textarea id="modal-notes" rows="3" placeholder="Опиши задачу..."></textarea>
+            </label>
+          </div>
+
+          <div class="modal-actions">
+            <button type="submit" class="btn">Підтвердити заявку</button>
+            <button type="button" id="modal-copy-btn" class="btn btn-secondary" disabled>
+              Копіювати текст
+            </button>
+            <a
+              id="modal-tg-link"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-tg is-disabled"
+              aria-disabled="true"
+            >
+              У Telegram
+            </a>
+          </div>
+
+          <p id="modal-result" class="result-text" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+
+    <div id="lightbox-modal" class="modal" hidden>
+      <div class="modal-backdrop" data-close-lightbox></div>
+      <div class="modal-dialog lightbox-dialog" role="dialog" aria-modal="true" aria-label="Перегляд макета">
+        <div class="modal-head">
+          <h3 id="lightbox-title">Приклад реалізації</h3>
+          <button type="button" id="lightbox-close-btn" class="modal-close" aria-label="Закрити">
+            ×
+          </button>
+        </div>
+        <div class="lightbox-body">
+          <img id="lightbox-img" src="" alt="" />
+        </div>
+        <div class="modal-actions">
+          <button type="button" id="lightbox-order-btn" class="btn">Замовити в такому стилі</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
