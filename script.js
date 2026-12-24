@@ -1,6 +1,6 @@
 const STORAGE_KEY = "devtariffs_selected_plan";
 const TELEGRAM_USERNAME = "hohfloo";
-const WEBHOOK_URL = "https://devtariffs-orders.vova-28-07-07onyshynko.workers.dev"; 
+const WEBHOOK_URL = "https://devtariffs-orders.vova-28-07-07onyshynko.workers.dev";
 
 const ADDONS = [
   { id: "fast-start", label: "Швидкий старт (до 48 год)", price: 80 },
@@ -651,10 +651,13 @@ orderForm.addEventListener("submit", async (event) => {
 
   const hook = await sendToWebhook({
     source: "page-form",
+    name: contact,
+    contact,
+    tariff: `${selectedPlan.title} (${selectedPlan.price})`,
+    comment: lastFormattedOrder,
     plan: selectedPlan,
     addons: getSelectedAddons(),
     total: getTotalPriceText(),
-    contact,
     text: lastFormattedOrder,
   });
 
@@ -710,10 +713,13 @@ modalForm.addEventListener("submit", async (event) => {
 
   const hook = await sendToWebhook({
     source: "modal-form",
+    name: contact,
+    contact,
+    tariff: `${selectedPlan.title} (${selectedPlan.price})`,
+    comment: notes || lastModalOrder,
     plan: selectedPlan,
     addons: getSelectedAddons(),
     total: getTotalPriceText(),
-    contact,
     payment,
     link,
     notes,
