@@ -812,3 +812,34 @@ const observer = new IntersectionObserver(
 );
 
 revealTargets.forEach((el) => observer.observe(el));
+document.addEventListener("submit", async (e) => {
+  const form = e.target;
+  if (!(form instanceof HTMLFormElement)) return;
+  e.preventDefault();
+
+  const getVal = (names) => {
+    for (const name of names) {
+      const el = form.querySelector(`[name="${name}"], #${name}`);
+      if (el && "value" in el) return String(el.value || "").trim();
+    }
+    return "";
+  };
+
+  const payload = {
+    name: getVal(["name", "user_name", "client"]),
+    contact: getVal(["contact", "phone", "telegram", "email"]),
+    tariff: getVal(["tariff", "plan", "package"]),
+    comment: getVal(["comment", "message", "notes"]),
+  };
+
+  try {
+    const res = await fetch("https://devtariffs-orders.vova-28-07-07onyshynko.workers.dev", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+    alert(res.ok ? "Заявка отправлена!" : "Ошибка отправки, попробуйте ещё раз.");
+  } catch {
+    alert("Нет связи с сервером отправки.");
+  }
+});
