@@ -93,9 +93,9 @@ function getSlideCaption(index) {
 
 function applyImageFallbacks() {
   const candidates = [
-    ["./slide-1.jpg", "slide-1.jpg", "slide-1.jpg.jpg"],
-    ["./slide-2.jpg", "slide-2.jpg", "slide-2.jpg.jpg"],
-    ["./slide-3.jpg", "slide-3.jpg", "slide-3.jpg.jpg"],
+    ["./slide-1.jpg", "slide-1.jpg", "slide-1.jpg"],
+    ["./slide-2.jpg", "slide-2.jpg", "slide-2.jpg"],
+    ["./slide-3.jpg", "slide-3.jpg", "slide-3.jpg"],
   ];
 
   slides.forEach((slide, idx) => {
