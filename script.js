@@ -15,7 +15,7 @@ const SLIDE_PRESETS = [
   { target: "scale", title: "Scale", price: "900 $" },
 ];
 
-const SLIDE_CAPTIONS = ["зайка", "солнце", "бести"];
+const SLIDE_CAPTIONS = ["смаколкин", "бегемотик", "шыряется по венам"];
 
 const actionButtons = document.querySelectorAll(".card .action-btn");
 const resetButtons = document.querySelectorAll(".reset-btn");
@@ -93,8 +93,8 @@ function getSlideCaption(index) {
 
 function applyImageFallbacks() {
   const candidates = [
-    ["./slide-1.webp", "slide-1.webp", "slide-1.webp.webp"],
-    ["./slide-2.webp", "slide-2.webp", "slide-2.webp.webp"],
+    ["./slide-1.jpg", "slide-1.jpg", "slide-1.jpg.jpg"],
+    ["./slide-2.jpg", "slide-2.jpg", "slide-2.jpg.jpg"],
     ["./slide-3.jpg", "slide-3.jpg", "slide-3.jpg.jpg"],
   ];
 
